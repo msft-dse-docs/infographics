@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Redirecting… | SME&amp;C Infographics</title>
+  <title>Redirecting… | Infographic Library</title>
   <!--
     The meta refresh below serves three purposes:
       1. No-JS fallback so visitors still leave this page if scripting
@@ -17,7 +17,7 @@
     The fallback target is the homepage, not the dynamic ?url= value,
     because meta refresh can't read query params at parse time.
   -->
-  <meta http-equiv="refresh" content="5; url=/" />
+  <meta http-equiv="refresh" content="5; url=./" />
   <style>
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -51,7 +51,7 @@
     <p>Sending you to your destination.</p>
     <p id="manual" class="small">
       If you are not redirected automatically,
-      <a id="manual-link" href="/">click here</a>.
+      <a id="manual-link" href="./">click here</a>.
     </p>
     <noscript>
       <p class="small">
@@ -81,7 +81,6 @@
         // them in sync. Match exact host or any subdomain of it.
         var allowed = [
           "msit.events.teams.microsoft.com",
-          "smecevents.cloudevents.ai",
           "msevents.microsoft.com"
         ];
         var host = parsed.hostname.toLowerCase();
@@ -94,7 +93,7 @@
         // Leave the meta-refresh fallback to send the visitor home.
         document.getElementById("manual").innerHTML =
           'No valid destination URL provided. Returning to the ' +
-          '<a href="/">homepage</a>…';
+          '<a href="./">homepage</a>…';
         return;
       }
 

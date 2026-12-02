@@ -12,7 +12,7 @@ Per-page exceptions:
     Wrap any intentional use of a deprecated term with the inline marker
     pair to exempt it from both --check failures and --apply rewrites:
 
-        <!-- smec-keep-term -->Azure OpenAI Service<!-- /smec-keep-term -->
+        <!-- infographics-keep-term -->Azure OpenAI Service<!-- /infographics-keep-term -->
 
     Use this when the page is teaching a rename, comparing the old and
     new names, or otherwise needs the legacy term to read correctly.
@@ -61,7 +61,7 @@ SEVERITY_ORDER = {"low": 0, "medium": 1, "high": 2}
 # Per-page inline exception markers. Authors wrap a span where a deprecated
 # term is intentional (e.g. when the page is teaching the rename) with:
 #
-#     <!-- smec-keep-term -->Azure OpenAI Service<!-- /smec-keep-term -->
+#     <!-- infographics-keep-term -->Azure OpenAI Service<!-- /infographics-keep-term -->
 #
 # Any rule match whose [start, end) is fully contained inside one of these
 # blocks is exempted from --check failures and from --apply rewrites. The
@@ -70,10 +70,10 @@ SEVERITY_ORDER = {"low": 0, "medium": 1, "high": 2}
 #
 # Nesting is NOT supported. Rule-id targeting is intentionally NOT supported
 # in v1 — keep the marker minimal.
-KEEP_TERM_OPEN_RE = re.compile(r"<!--\s*smec-keep-term\s*-->", re.IGNORECASE)
-KEEP_TERM_CLOSE_RE = re.compile(r"<!--\s*/\s*smec-keep-term\s*-->", re.IGNORECASE)
+KEEP_TERM_OPEN_RE = re.compile(r"<!--\s*infographics-keep-term\s*-->", re.IGNORECASE)
+KEEP_TERM_CLOSE_RE = re.compile(r"<!--\s*/\s*infographics-keep-term\s*-->", re.IGNORECASE)
 KEEP_TERM_BLOCK_RE = re.compile(
-    r"<!--\s*smec-keep-term\s*-->.*?<!--\s*/\s*smec-keep-term\s*-->",
+    r"<!--\s*infographics-keep-term\s*-->.*?<!--\s*/\s*infographics-keep-term\s*-->",
     re.DOTALL | re.IGNORECASE,
 )
 
@@ -169,7 +169,7 @@ def scan_file(
                 "span": [m.start(), m.end()],
             }
             if is_in_keep_term(m, keep_spans):
-                entry["reason"] = "smec-keep-term"
+                entry["reason"] = "infographics-keep-term"
                 exempted.append(entry)
             else:
                 hits.append(entry)
@@ -324,14 +324,14 @@ def main() -> int:
         print(
             f"  {total_exempted} exempted hit(s) across "
             f"{summary['files_with_exemptions']} file(s) "
-            f"(smec-keep-term)."
+            f"(infographics-keep-term)."
         )
     if args.apply and total_applied:
         print(f"  applied {total_applied} replacement(s).")
     if malformed_files:
         print(
             f"::warning::{len(malformed_files)} file(s) have unmatched "
-            f"smec-keep-term markers; see report."
+            f"infographics-keep-term markers; see report."
         )
 
     if args.check and (total_hits or malformed_files):

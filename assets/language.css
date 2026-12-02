@@ -1,0 +1,43 @@
+#library-language {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .35rem .65rem;
+  box-sizing: border-box;
+  padding: .35rem clamp(.75rem, 3vw, 2rem);
+  border-bottom: 1px solid #d5e0ec;
+  background: #f4f8fc;
+  color: #172d44;
+  font: 600 .875rem/1.35 system-ui, sans-serif;
+}
+
+#library-language label { margin: 0; color: inherit; font: inherit; }
+
+#library-language select {
+  appearance: auto;
+  width: auto;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: .25rem .4rem;
+  border: 1px solid #6c849b;
+  border-radius: .35rem;
+  background: #fff;
+  color: #172d44;
+  font: inherit;
+}
+
+#library-language select:focus-visible { outline: 2px solid #005a9e; outline-offset: 2px; }
+
+#library-language [role="status"] {
+  font-weight: 400;
+  font-size: .8125rem;
+  text-align: end;
+}
+
+#library-language [role="status"]:empty { display: none; }
+
+@media (max-width: 580px) {
+  #library-language [role="status"] { flex-basis: 100%; }
+}

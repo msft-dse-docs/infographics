@@ -1,182 +1,225 @@
 {
   "azure-databases": {
     "displayName": "Azure Databases",
+    "displayNameEs": "Bases de datos de Azure",
     "items": [
       {
         "file": "azure-sql-comparison.html",
-        "title": "Azure SQL Decision Guide"
+        "title": "Azure SQL Decision Guide",
+        "titleEs": "Guía para elegir una opción de Azure SQL"
       },
       {
         "file": "azure-sql-db-bcdr.html",
-        "title": "Azure SQL Database: Business Continuity & Disaster Recovery"
+        "title": "Azure SQL Database: Business Continuity & Disaster Recovery",
+        "titleEs": "Azure SQL Database: continuidad del negocio y recuperación ante desastres"
       },
       {
         "file": "sql-2016-eol-customer-guide.html",
-        "title": "SQL Server 2016 End of Support — Your Complete Guide"
+        "title": "SQL Server 2016 End of Support — Your Complete Guide",
+        "titleEs": "Fin del soporte de SQL Server 2016: guía para clientes"
       }
     ]
   },
   "fabric": {
     "displayName": "Fabric",
+    "displayNameEs": "Fabric",
     "items": [
       {
         "file": "fabric-data-agent-best-practices.html",
-        "title": "Fabric Data Agent — Modeling Best Practices"
+        "title": "Fabric Data Agent — Modeling Best Practices",
+        "titleEs": "Agentes de datos de Fabric: buenas prácticas de modelado"
       },
       {
         "file": "fabric-governance-infographic.html",
-        "title": "Microsoft Fabric Governance Framework"
+        "title": "Microsoft Fabric Governance Framework",
+        "titleEs": "Gobernanza de Microsoft Fabric: guía práctica"
       },
       {
         "file": "fabric-mcp-isv-scale-infographic.html",
-        "title": "The Analytics Factory — Scaling ISV Apps to Thousands of Tenants with Fabric & Power BI MCP Servers, Skills & REST APIs"
+        "title": "The Analytics Factory — Scaling ISV Apps to Thousands of Tenants with Fabric & Power BI MCP Servers, Skills & REST APIs",
+        "titleEs": "Escala aplicaciones de ISV a miles de tenants con servidores MCP, skills y APIs REST de Fabric y Power BI"
       },
       {
         "file": "medallion-architecture-infographic.html",
-        "title": "Medallion Lakehouse Architecture in Microsoft Fabric"
+        "title": "Medallion Lakehouse Architecture in Microsoft Fabric",
+        "titleEs": "Arquitectura Medallion para lakehouses en Microsoft Fabric"
       },
       {
         "file": "microsoft-fabric-interactive.html",
-        "title": "Microsoft Fabric — Unified Analytics Platform"
+        "title": "Microsoft Fabric — Unified Analytics Platform",
+        "titleEs": "Microsoft Fabric: plataforma unificada de análisis de datos"
       }
     ]
   },
   "foundry": {
     "displayName": "AI & Foundry",
+    "displayNameEs": "IA y Foundry",
     "items": [
       {
         "file": "00-microsoft-stack-overview.html",
-        "title": "The Microsoft App, AI & Data Stack — A Top-to-Bottom Map"
+        "title": "The Microsoft App, AI & Data Stack — A Top-to-Bottom Map",
+        "titleEs": "Mapa del ecosistema de aplicaciones, IA y datos de Microsoft"
       },
       {
         "file": "ai-agent-anatomy.html",
-        "title": "The Anatomy of an AI Agent — A Field Guide, Second Edition"
+        "title": "The Anatomy of an AI Agent — A Field Guide, Second Edition",
+        "titleEs": "Anatomía de un agente de IA: guía práctica, segunda edición"
       },
       {
         "file": "ai-gateway-apim.html",
-        "title": "AI Gateway in Azure API Management — One Front Door for Every Model"
+        "title": "AI Gateway in Azure API Management — One Front Door for Every Model",
+        "titleEs": "AI Gateway en Azure API Management: un punto de entrada para todos los modelos"
       },
       {
         "file": "ai-landing-zones.html",
-        "title": "Azure AI Landing Zones — The Runway Before Takeoff"
+        "title": "Azure AI Landing Zones — The Runway Before Takeoff",
+        "titleEs": "Azure AI Landing Zones: prepara la infraestructura antes de implementar"
       },
       {
         "file": "azure-ai-billing-models.html",
-        "title": "Azure AI Billing Models — From Consumption to Commitment"
+        "title": "Azure AI Billing Models — From Consumption to Commitment",
+        "titleEs": "Modelos de facturación de IA en Azure: del consumo al compromiso"
       },
       {
         "file": "azure-document-intelligence.html",
-        "title": "AI-Powered Intelligent Document Management — Microsoft Azure"
+        "title": "AI-Powered Intelligent Document Management — Microsoft Azure",
+        "titleEs": "Gestión inteligente de documentos con IA en Microsoft Azure"
       },
       {
         "file": "foundry-data-safety-guide.html",
-        "title": "Where Does My Prompt Go? — Your Guide to Data Safety in Microsoft Foundry"
+        "title": "Where Does My Prompt Go? — Your Guide to Data Safety in Microsoft Foundry",
+        "titleEs": "¿Adónde va mi prompt? Guía para proteger los datos en Microsoft Foundry"
       },
       {
         "file": "frontier-firm-playbook.html",
-        "title": "Become a Frontier Firm — Microsoft's Playbook for the Agentic Enterprise"
+        "title": "Become a Frontier Firm — Microsoft's Playbook for the Agentic Enterprise",
+        "titleEs": "De la estrategia a la práctica: la guía de Microsoft para adoptar agentes de IA"
       },
       {
         "file": "microsoft-ai-decision-guide.html",
-        "title": "Microsoft AI Platform Decision Guide"
+        "title": "Microsoft AI Platform Decision Guide",
+        "titleEs": "Guía para elegir una plataforma de IA de Microsoft"
       },
       {
         "file": "microsoft-iq-platforms-guide.html",
-        "title": "Smarter Agents with Microsoft IQ — Foundry IQ, Fabric IQ, Work IQ, Web IQ"
+        "title": "Smarter Agents with Microsoft IQ — Foundry IQ, Fabric IQ, Work IQ, Web IQ",
+        "titleEs": "Agentes con más contexto mediante Microsoft IQ: Foundry IQ, Fabric IQ, Work IQ y Web IQ"
       },
       {
         "file": "tokenops-ai-roi-infographic.html",
-        "title": "Stop Token Leakage — Turning AI Agents into Measurable ROI"
+        "title": "Stop Token Leakage — Turning AI Agents into Measurable ROI",
+        "titleEs": "Control del gasto en tokens: cómo medir el retorno de inversión de los agentes de IA"
       }
     ]
   },
   "github-copilot": {
     "displayName": "GitHub Copilot",
+    "displayNameEs": "GitHub Copilot",
     "items": [
       {
         "file": "agent-commit-identity.html",
-        "title": "Who authored this PR? Agent identity on GitHub"
+        "title": "Who authored this PR? Agent identity on GitHub",
+        "titleEs": "¿Quién creó este PR? Identidad de los agentes en GitHub"
       },
       {
         "file": "agent-correction-loop.html",
-        "title": "When the agent's PR is wrong: the correction loop"
+        "title": "When the agent's PR is wrong: the correction loop",
+        "titleEs": "Cómo corregir un PR de un agente"
       },
       {
         "file": "agent-governance-surface.html",
-        "title": "Where does the agent's audit trail live?"
+        "title": "Where does the agent's audit trail live?",
+        "titleEs": "¿Dónde consultar el registro de auditoría de un agente?"
       },
       {
         "file": "ai-agent-setup-cost.html",
-        "title": "Setup cost to first PR: AI coding agents on GitHub"
+        "title": "Setup cost to first PR: AI coding agents on GitHub",
+        "titleEs": "Agentes de programación en GitHub: esfuerzo de configuración hasta el primer PR"
       },
       {
         "file": "ai-coding-agent-landscape.html",
-        "title": "Which AI coding agent fits which team?"
+        "title": "Which AI coding agent fits which team?",
+        "titleEs": "¿Qué agente de programación con IA le conviene a tu equipo?"
       },
       {
         "file": "copilot-learn-mcp-dogfood.html",
-        "title": "Copilot + Microsoft Learn: how this site schedules accuracy work"
+        "title": "Copilot + Microsoft Learn: how this site schedules accuracy work",
+        "titleEs": "Copilot y Microsoft Learn: cómo se programan las revisiones de este sitio"
       }
     ]
   },
   "avd": {
     "displayName": "AVD",
+    "displayNameEs": "Azure Virtual Desktop (AVD)",
     "items": [
       {
         "file": "healthcare-vdi-strategyguide.html",
-        "title": "Healthcare VDI Strategy — Windows 365 + Azure Virtual Desktop"
+        "title": "Healthcare VDI Strategy — Windows 365 + Azure Virtual Desktop",
+        "titleEs": "Estrategia de VDI para el sector salud: Windows 365 y Azure Virtual Desktop"
       }
     ]
   },
   "app-platform-services": {
     "displayName": "App Platform Services",
+    "displayNameEs": "Servicios de aplicaciones",
     "items": [
       {
         "file": "apim-logic-apps-functions-decision-guide.html",
-        "title": "App Platform Services Decision Guide — APIM, Logic Apps, Functions"
+        "title": "App Platform Services Decision Guide — APIM, Logic Apps, Functions",
+        "titleEs": "Guía para elegir servicios de aplicaciones: APIM, Logic Apps y Functions"
       },
       {
         "file": "azure-apim-v2-networking-guide.html",
-        "title": "Azure API Management v2 — Public & Private Networking Guide"
+        "title": "Azure API Management v2 — Public & Private Networking Guide",
+        "titleEs": "Azure API Management v2: guía de redes públicas y privadas"
       },
       {
         "file": "azure-app-modernization-decision-map.html",
-        "title": "Modernize With Intent — Azure Application Modernization Decision Map"
+        "title": "Modernize With Intent — Azure Application Modernization Decision Map",
+        "titleEs": "Modernización de aplicaciones en Azure: un mapa para tomar decisiones"
       },
       {
         "file": "azure-communication-services-guide.html",
-        "title": "Azure Communication Services — The future of customer communication"
+        "title": "Azure Communication Services — Retirement and transition guide",
+        "titleEs": "Azure Communication Services: guía de retiro y transición"
       }
     ]
   },
   "defender-for-cloud": {
     "displayName": "Defender for Cloud",
+    "displayNameEs": "Defender for Cloud",
     "items": [
       {
         "file": "defender-for-cloud-unified-security.html",
-        "title": "Microsoft Defender for Cloud · Interactive Learning"
+        "title": "Microsoft Defender for Cloud · Interactive Learning",
+        "titleEs": "Microsoft Defender for Cloud: guía interactiva"
       }
     ]
   },
   "infrastructure": {
     "displayName": "Infrastructure",
+    "displayNameEs": "Infraestructura",
     "items": [
       {
         "file": "azure-arc.html",
-        "title": "Azure Arc: The Multi-Cloud Command Center"
+        "title": "Azure Arc: The Multi-Cloud Command Center",
+        "titleEs": "Azure Arc: administración de entornos multinube"
       }
     ]
   },
   "others": {
     "displayName": "Others",
+    "displayNameEs": "Otros temas",
     "items": [
       {
         "file": "build-2026-announcements-infographic.html",
-        "title": "Microsoft Build 2026 — Announcement Snapshot by Category"
+        "title": "Microsoft Build 2026 — Announcement Snapshot by Category",
+        "titleEs": "Microsoft Build 2026: resumen histórico de anuncios por categoría"
       },
       {
         "file": "innovation-hub-phases-guide.html",
-        "title": "Find Your Engagement — Microsoft Innovation Hub Decision Guide"
+        "title": "Find Your Engagement — Microsoft Innovation Hub Decision Guide",
+        "titleEs": "Microsoft Innovation Hub: guía para elegir el tipo de colaboración"
       }
     ]
   }

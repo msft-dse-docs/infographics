@@ -22,13 +22,13 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_INDEX = os.path.join(REPO_ROOT, "index.html")
 
-MARKER = "<!-- smec-disclaimer v1 -->"
-STYLE_MARKER = "/* smec-disclaimer v1 */"
-NOTICE_ATTRIBUTE = 'data-smec-disclaimer="v1"'
+MARKER = "<!-- infographics-disclaimer v1 -->"
+STYLE_MARKER = "/* infographics-disclaimer v1 */"
+NOTICE_ATTRIBUTE = 'data-infographics-disclaimer="v1"'
 
 DISCLAIMER_STYLE = (
     "<style>" + STYLE_MARKER + """
-.smec-disclaimer {
+.infographics-disclaimer {
   box-sizing: border-box !important;
   width: 100% !important;
   margin: 0 !important;
@@ -41,34 +41,34 @@ DISCLAIMER_STYLE = (
   font: 400 13px/1.55 'Segoe UI', -apple-system, BlinkMacSystemFont,
     sans-serif !important;
 }
-.smec-disclaimer p {
+.infographics-disclaimer p {
   max-width: 1100px !important;
   margin: 0 auto !important;
   padding: 0 !important;
   color: inherit !important;
   font: inherit !important;
 }
-.smec-disclaimer a {
+.infographics-disclaimer a {
   color: #78c7ff !important;
   text-decoration: underline !important;
   text-underline-offset: 2px !important;
 }
-.smec-disclaimer a:hover,
-.smec-disclaimer a:focus-visible {
+.infographics-disclaimer a:hover,
+.infographics-disclaimer a:focus-visible {
   color: #b9e3ff !important;
 }
-.smec-disclaimer a:focus-visible {
+.infographics-disclaimer a:focus-visible {
   outline: 2px solid #fff !important;
   outline-offset: 2px !important;
 }
 @media (max-width: 600px) {
-  .smec-disclaimer { padding: 16px 16px 68px !important; }
+  .infographics-disclaimer { padding: 16px 16px 68px !important; }
 }
 </style>"""
 )
 
 DISCLAIMER_NOTICE = f"""{MARKER}
-<aside class="smec-disclaimer" {NOTICE_ATTRIBUTE} role="note"
+<aside class="infographics-disclaimer" {NOTICE_ATTRIBUTE} role="note"
   aria-label="Infographic disclaimer">
   <p>This infographic is an educational summary and is not official product
   documentation. For current features, availability, limits, and guidance,
@@ -85,7 +85,7 @@ META_REFRESH_RE = re.compile(
     r'<meta\s+http-equiv=["\']refresh["\']', re.IGNORECASE
 )
 NOTICE_RE = re.compile(
-    r'<aside\b[^>]*\bdata-smec-disclaimer\s*=\s*["\']v1["\']',
+    r'<aside\b[^>]*\bdata-infographics-disclaimer\s*=\s*["\']v1["\']',
     re.IGNORECASE,
 )
 

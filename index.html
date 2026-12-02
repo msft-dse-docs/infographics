@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SME&amp;C Infographics</title>
+  <title>Infographic Library</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
     /* ─── Reset & Base ─────────────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -131,7 +132,7 @@
     /* ─── Category grid ─────────────────────────────────────── */
     .categories {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
       gap: 16px;
       max-width: 960px;
       margin: 0 auto;
@@ -210,6 +211,22 @@
       text-decoration: underline;
       color: var(--ms-blue-dark);
     }
+
+    .card-links li a:focus-visible { outline: 2px solid var(--ms-blue-dark); outline-offset: 3px; }
+    .catalog-tools { max-width: 960px; margin: 0 auto 20px; }
+    .catalog-tools label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .catalog-tools input {
+      width: min(100%, 32rem);
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1px solid #605e5c;
+      border-radius: var(--radius);
+      font: inherit;
+    }
+    .catalog-tools input:focus-visible { outline: 2px solid var(--ms-blue-dark); outline-offset: 2px; }
+    .catalog-tools p { margin-top: 6px; color: var(--ms-text-muted); }
+    .start-paths { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; }
+    .hero .regional-note { margin: 20px 0 0; font-size: .9rem; }
 
     .card-links li a::before {
       content: "";
@@ -377,7 +394,8 @@
 
     /* ─── Loading / Error states ────────────────────────────── */
     .ignite-feature {
-      margin-bottom: 32px;
+      max-width: 960px;
+      margin: 0 auto 32px;
       padding: 24px;
       border: 1px solid var(--ms-blue);
       border-radius: var(--radius);
@@ -417,6 +435,8 @@
     }
   </style>
   <script defer src="https://a.ndme.sh/script.js" data-website-id="9478c1a0-93c6-4c21-855a-69e50e15cbc4"></script>
+<!-- infographics-language v1 -->
+<script async src="./assets/language.js" data-page="index"></script>
 </head>
 <body>
 
@@ -429,20 +449,21 @@
       <rect x="0"  y="12" width="11" height="11" fill="#05A6F0"/>
       <rect x="12" y="12" width="11" height="11" fill="#FFBA08"/>
     </svg>
-    <span class="header-title">SME&amp;C Infographics</span>
+    <span class="header-title">Infographic Library</span>
   </header>
 
   <!-- ── Hero ────────────────────────────────────────────────── -->
-  <section class="hero" role="banner">
+  <section class="hero" aria-labelledby="library-heading">
     <div class="hero-inner">
-      <p class="hero-eyebrow">Sales, Marketing &amp; Commercial</p>
-      <h1>Explore our <strong>Infographic Library</strong></h1>
-      <p>
-        Welcome to the SME&amp;C Infographic Hub — your central resource for
-        visual learning across Microsoft&apos;s core cloud services and
-        solutions. Browse the categories below to find quick-reference
-        infographics that make complex topics easy to understand.
-      </p>
+      <p class="hero-eyebrow">Visual guides for technical decisions</p>
+      <h1 id="library-heading">Infographic Library</h1>
+      <p>Compare options, understand trade-offs, and choose what to try next across Azure, Microsoft Fabric, Microsoft Foundry, and GitHub Copilot.</p>
+      <ul class="start-paths" aria-label="Popular starting points">
+        <li><a href="./azure-databases/azure-sql-comparison.html">Choose an Azure SQL option</a></li>
+        <li><a href="./foundry/microsoft-ai-decision-guide.html">Choose an AI platform</a></li>
+        <li><a href="./fabric/fabric-governance-infographic.html">Govern a Fabric rollout</a></li>
+      </ul>
+      <p class="regional-note">Deploying in Latin America? Check <a href="https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/">Azure geographies</a>, then confirm service availability, data residency and local pricing for your workload.</p>
     </div>
   </section>
 
@@ -455,7 +476,13 @@
     </section>
 
     <div class="section-header">
-      <h2>Infographic Categories</h2>
+      <h2>Browse by topic</h2>
+    </div>
+
+    <div class="catalog-tools" id="catalog-tools" hidden>
+      <label for="catalog-search">Find an infographic</label>
+      <input id="catalog-search" type="search" placeholder="Try SQL, Fabric, or agents" aria-controls="categories-grid">
+      <p id="catalog-count" role="status" aria-atomic="true"></p>
     </div>
 
     <div id="status-message" class="loading" role="status">Loading infographics…</div>
@@ -472,9 +499,7 @@
         <p class="cta-eyebrow">Share your expertise</p>
         <h2 id="cta-heading">Built something worth sharing?</h2>
         <p>
-          This library grows when the SME&amp;C team contributes. If you&apos;ve made
-          an infographic, decision guide, or architecture diagram that helps the
-          field, add it to the repo and make it easy for the rest of us to find.
+          Share an infographic, decision guide, or architecture diagram that helps others make a technical decision.
         </p>
       </div>
       <div class="cta-actions">
@@ -500,7 +525,7 @@
 
   <!-- ── Footer ──────────────────────────────────────────────── -->
   <footer>
-    <p>&copy; Microsoft Corporation. For internal use by the SME&amp;C team.</p>
+    <p>Educational resources. Check the linked product documentation before making deployment or purchasing decisions.</p>
   </footer>
 
   <script>
@@ -565,45 +590,68 @@
     };
 
     // ── Build a single category card ───────────────────────────
-    function buildCard(folder, data) {
+    function buildCard(folder, data, items, spanish) {
       const card = document.createElement("article");
       card.className = "card";
       card.setAttribute("data-category", folder);
 
       const icon = ICONS[folder] || `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>`;
 
-      let bodyContent;
-      if (data.items.length === 0) {
-        bodyContent = `<p class="card-empty">No infographics available yet.</p>`;
-      } else {
-        const links = data.items.map(item => {
-          const href = `./${folder}/${item.file}`;
-          return `<li><a href="${href}">${escapeHtml(item.title)}</a></li>`;
-        }).join("\n");
-        bodyContent = `<ul class="card-links">${links}</ul>`;
-      }
-
       card.innerHTML = `
         <div class="card-header">
           <div class="card-icon" aria-hidden="true">${icon}</div>
-          <h3 class="card-title">${escapeHtml(data.displayName)}</h3>
+          <h3 class="card-title" translate="no"></h3>
         </div>
-        <div class="card-body">${bodyContent}</div>`;
+        <div class="card-body"><ul class="card-links"></ul></div>`;
+      card.querySelector("h3").textContent = spanish ? data.displayNameEs || data.displayName : data.displayName;
+      const list = card.querySelector("ul");
+      for (const item of items) {
+        const row = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `./${encodeURIComponent(folder)}/${encodeURIComponent(item.file)}`;
+        link.textContent = spanish && item.titleEs ? item.titleEs : item.title;
+        link.lang = spanish && item.titleEs ? "es-419" : "en";
+        link.translate = false;
+        row.append(link);
+        list.append(row);
+      }
 
       return card;
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    // ── Load manifest and render cards ─────────────────────────
+    const grid = document.getElementById("categories-grid");
+    const status = document.getElementById("status-message");
+    const tools = document.getElementById("catalog-tools");
+    const search = document.getElementById("catalog-search");
+    const count = document.getElementById("catalog-count");
+    const fold = value => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    let catalog;
+
+    function renderCatalog() {
+      if (!catalog) return;
+      const spanish = document.documentElement.lang === "es-419";
+      const query = fold(search.value.trim()).split(/\s+/);
+      const cards = [];
+      let total = 0;
+      for (const [folder, data] of Object.entries(catalog)) {
+        const items = data.items.filter(item => {
+          const text = fold([data.displayName, data.displayNameEs, item.title, item.titleEs].join(" "));
+          return query.every(word => text.includes(word));
+        });
+        if (!items.length) continue;
+        total += items.length;
+        cards.push(buildCard(folder, data, items, spanish));
+      }
+      grid.replaceChildren(...cards);
+      count.textContent = total === 0
+        ? (spanish ? "No hay resultados. Prueba otro término." : "No results. Try a different search.")
+        : (spanish ? `${total} ${total === 1 ? "infografía" : "infografías"}` : `${total} ${total === 1 ? "infographic" : "infographics"}`);
     }
 
-    // ── Load manifest and render cards ─────────────────────────
-    const grid   = document.getElementById("categories-grid");
-    const status = document.getElementById("status-message");
+    count.translate = false;
+    search.addEventListener("input", renderCatalog);
+    document.addEventListener("library-language-change", renderCatalog);
 
     fetch("./manifest.json")
       .then(response => {
@@ -611,10 +659,10 @@
         return response.json();
       })
       .then(manifest => {
+        catalog = manifest;
         status.classList.add("hidden");
-        Object.entries(manifest).forEach(([folder, data]) => {
-          grid.appendChild(buildCard(folder, data));
-        });
+        tools.hidden = false;
+        renderCatalog();
       })
       .catch(err => {
         status.textContent = "Unable to load the infographic manifest. Please try again later.";

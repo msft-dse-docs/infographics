@@ -13,6 +13,8 @@ on:
       - "scripts/ensure-disclaimer.py"
       - "scripts/ensure-meta.py"
       - "scripts/ensure-favicon.py"
+      - "scripts/ensure-language.py"
+      - "assets/es/**"
       - "scripts/stamp-accuracy-date.py"
       - "scripts/generate-manifest.py"
       - "scripts/tag-submitter.py"
@@ -85,6 +87,9 @@ jobs:
 
       - name: Ensure favicon link on HTML pages
         run: python3 scripts/ensure-favicon.py
+
+      - name: Ensure language selector on HTML pages
+        run: python3 scripts/ensure-language.py
 
       - name: Regenerate infographic manifest
         run: python3 scripts/generate-manifest.py

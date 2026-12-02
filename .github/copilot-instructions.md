@@ -1,4 +1,4 @@
-# Copilot Instructions — SME&C Infographics
+# Copilot Instructions — Infographic Library
 
 Static GitHub Pages site (no build step, no framework, no package manager). Each
 infographic is a **fully self-contained HTML file** with inline CSS / SVG / JS,
@@ -20,10 +20,10 @@ Every chrome script follows the same contract (see
 
 1. **Idempotent** — running twice is a no-op the second time.
 2. Carries a **version marker** the script greps for to detect prior injections,
-   e.g. `<!-- smec-meta v1 -->`, `<!-- smec-favicon v1 -->`,
-   `data-smec-back-button="v3"`, `data-smec-disclaimer="v1"`,
+   e.g. `<!-- infographics-meta v1 -->`, `<!-- infographics-favicon v1 -->`,
+   `data-infographics-back-button="v3"`, `data-infographics-disclaimer="v1"`,
    `data-website-id=<umami-id>`,
-   `<!-- smec-tmpl:<id> -->` for bulk templating.
+   `<!-- infographics-tmpl:<id> -->` for bulk templating.
 3. Supports `--check` (exits non-zero if any file is missing the expected
    state, modifies nothing) — this is what CI calls.
 4. **Skips** redirect stubs (`<meta http-equiv="refresh">`), the root
@@ -47,6 +47,7 @@ python3 scripts/ensure-back-button.py
 python3 scripts/ensure-disclaimer.py
 python3 scripts/ensure-meta.py
 python3 scripts/ensure-favicon.py
+python3 scripts/ensure-language.py
 python3 scripts/generate-manifest.py
 
 # Verify a single chrome rule without modifying anything (CI-equivalent)
@@ -83,12 +84,12 @@ step — opening any `.html` file in a browser is the local preview.
   Services, Form Recognizer → Document Intelligence) is safe to `--apply`;
   `low` / `medium` are report-only by default and need human review.
   Per-page exception: wrap an intentional use of a deprecated term inline
-  with `<!-- smec-keep-term -->...<!-- /smec-keep-term -->` to exempt it
+  with `<!-- infographics-keep-term -->...<!-- /infographics-keep-term -->` to exempt it
   from both `--check` and `--apply` (e.g. on pages that teach a rename).
   Don't nest the marker inside another HTML comment — the outer comment
   will terminate at the first `-->`. Exempted matches are still recorded
   under the report's top-level `exempted` map.
-- **Page freshness** is tracked via a `smec:last-accuracy-check` meta tag
+- **Page freshness** is tracked via a `infographics:last-accuracy-check` meta tag
   and a visible `Valid as of` label owned by
   `scripts/stamp-accuracy-date.py`. Changed HTML pages are stamped with the
   current UTC date by the site-chrome workflows. The weekly accuracy-review

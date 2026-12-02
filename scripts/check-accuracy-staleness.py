@@ -6,8 +6,8 @@ issue body per stale page into reports/accuracy-review-issues/.
 
 Each page is expected to carry a meta tag of the form:
 
-    <!-- smec-accuracy v1 -->
-    <meta name="smec:last-accuracy-check" content="YYYY-MM-DD">
+    <!-- infographics-accuracy v1 -->
+    <meta name="infographics:last-accuracy-check" content="YYYY-MM-DD">
 
 Pages without the marker are treated as "never reviewed" and become
 immediately eligible — that is intentional so legacy pages roll
@@ -44,9 +44,9 @@ OUT_DIR = os.path.join(REPORTS_DIR, "accuracy-review-issues")
 # marker + the file path before creating a duplicate.
 ISSUE_MARKER = "<!-- copilot-accuracy-review v1 -->"
 
-META_NAME = "smec:last-accuracy-check"
-SUBMITTER_NAME = "smec:submitter"
-META_BLOCK_MARKER = "<!-- smec-accuracy v1 -->"
+META_NAME = "infographics:last-accuracy-check"
+SUBMITTER_NAME = "infographics:submitter"
+META_BLOCK_MARKER = "<!-- infographics-accuracy v1 -->"
     
 ACCURACY_META_RE = re.compile(
     r'<meta\s+[^>]*name=["\']' + re.escape(META_NAME)
@@ -208,7 +208,7 @@ def _render(rel: str, title: str, last_check: dt.date | None,
     parts.append(
         "Open a **draft pull request** linked to this issue. Apply the "
         "`accuracy-review` label to the PR — a post-merge workflow uses "
-        "that label to stamp the page's `smec:last-accuracy-check` meta "
+        "that label to stamp the page's `infographics:last-accuracy-check` meta "
         "tag with the merge date."
     )
     parts.append("")
@@ -269,13 +269,13 @@ def _render(rel: str, title: str, last_check: dt.date | None,
     parts.append(
         "- Do not refactor site chrome (tracking, back button, meta, "
         "favicon) — those are owned by the `ensure-*` scripts and run "
-        "post-merge. Only the `smec-accuracy` block is in scope here."
+        "post-merge. Only the `infographics-accuracy` block is in scope here."
     )
     parts.append(
         "- Preserve all idempotency markers verbatim: "
-        "`data-website-id=...`, `data-smec-back-button=\"v3\"`, "
-        "`<!-- smec-meta v1 -->`, `<!-- smec-favicon v1 -->`, "
-        "`<!-- smec-tmpl:<id> -->`."
+        "`data-website-id=...`, `data-infographics-back-button=\"v3\"`, "
+        "`<!-- infographics-meta v1 -->`, `<!-- infographics-favicon v1 -->`, "
+        "`<!-- infographics-tmpl:<id> -->`."
     )
     parts.append(
         "- Keep the PR as a **draft** and apply the `accuracy-review` "

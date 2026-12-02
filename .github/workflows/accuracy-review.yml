@@ -1,7 +1,7 @@
 name: Accuracy Review
 
 # Weekly scan that opens a Copilot-assigned GitHub issue for any
-# infographic whose `smec:last-accuracy-check` meta tag is missing or
+# infographic whose `infographics:last-accuracy-check` meta tag is missing or
 # older than 28 days. Copilot is asked to verify the page against the
 # current Microsoft Learn documentation and submit a draft PR with
 # corrections (and citations) — or, if the page is already accurate,

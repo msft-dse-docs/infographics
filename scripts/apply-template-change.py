@@ -24,7 +24,7 @@ Spec file format (JSON):
     }
 
 The script stamps a marker comment derived from "id" into every file it
-touches (<!-- smec-tmpl:<id> -->), so re-running on the same spec is a
+touches (<!-- infographics-tmpl:<id> -->), so re-running on the same spec is a
 no-op. Changing the HTML of a spec and bumping "id" (e.g. -v1 → -v2)
 re-applies cleanly; it will NOT rewrite the v1 block — you should write
 a new spec that first removes the v1 block (regex-replace) and then
@@ -111,7 +111,7 @@ def apply_to_file(
     if spec["skip_redirect_stubs"] and META_REFRESH_RE.search(content):
         return "skipped", None
 
-    marker = f"<!-- smec-tmpl:{spec['id']} -->"
+    marker = f"<!-- infographics-tmpl:{spec['id']} -->"
     if marker in content:
         return "present", None
 

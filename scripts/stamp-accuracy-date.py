@@ -23,13 +23,13 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_INDEX = os.path.join(REPO_ROOT, "index.html")
 
-META_MARKER = "<!-- smec-accuracy v1 -->"
-META_NAME = "smec:last-accuracy-check"
-STYLE_MARKER = "/* smec-validation-date v1 */"
-BADGE_MARKER = 'data-smec-validation-date="v1"'
+META_MARKER = "<!-- infographics-accuracy v1 -->"
+META_NAME = "infographics:last-accuracy-check"
+STYLE_MARKER = "/* infographics-validation-date v1 */"
+BADGE_MARKER = 'data-infographics-validation-date="v1"'
 
-VALIDATION_STYLE = """<style>/* smec-validation-date v1 */
-.smec-validation-date { position: fixed; right: 16px; bottom: 16px;
+VALIDATION_STYLE = """<style>/* infographics-validation-date v1 */
+.infographics-validation-date { position: fixed; right: 16px; bottom: 16px;
   z-index: 9998; box-sizing: border-box; padding: 5px 9px;
   border: 1px solid rgba(107, 114, 128, 0.22); border-radius: 4px;
   background: rgba(255, 255, 255, 0.86) !important;
@@ -38,7 +38,7 @@ VALIDATION_STYLE = """<style>/* smec-validation-date v1 */
   font: 500 11px/1.2 'Segoe UI', sans-serif !important;
   letter-spacing: 0; white-space: nowrap; }
 @media (max-width: 600px) {
-  .smec-validation-date { right: 12px; bottom: 12px; }
+  .infographics-validation-date { right: 12px; bottom: 12px; }
 }
 </style>"""
 
@@ -53,7 +53,7 @@ ACCURACY_META_RE = re.compile(
     re.IGNORECASE,
 )
 BADGE_RE = re.compile(
-    r'<time\b[^>]*\bdata-smec-validation-date\s*=\s*["\']v1["\'][^>]*>'
+    r'<time\b[^>]*\bdata-infographics-validation-date\s*=\s*["\']v1["\'][^>]*>'
     r'.*?</time>',
     re.IGNORECASE | re.DOTALL,
 )
@@ -71,7 +71,7 @@ def iter_html_files(root: str):
 
 def _badge(date_str: str) -> str:
     return (
-        f'<time class="smec-validation-date" datetime="{date_str}" '
+        f'<time class="infographics-validation-date" datetime="{date_str}" '
         f'{BADGE_MARKER}>Valid as of {date_str}</time>'
     )
 

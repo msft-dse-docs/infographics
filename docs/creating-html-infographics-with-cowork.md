@@ -1,6 +1,6 @@
 # Creating HTML Infographics with CoWork
 
-This guide walks you through using CoWork to generate a self-contained HTML infographic for the SME&C Infographic Hub.
+This guide walks you through using CoWork to generate a self-contained HTML infographic for the Infographic Library.
 
 ## Prerequisites
 

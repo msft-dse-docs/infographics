@@ -1,0 +1,30 @@
+# Customer content and presentation review — December 1, 2026
+
+The library is useful for comparing technical options and preparing customer conversations. It is not a substitute for confirming support dates, contract terms, preview eligibility, or service availability in a customer's region. This review covered the 34 catalog guides, the standalone Ignite guide, the library, the link builder, and four redirect or archive routes.
+
+## What changed for customers
+
+| What the review challenged | Result |
+|---|---|
+| Can a newcomer find a starting point without knowing the product name? | The landing page now states what the guides help customers decide, offers three common starting points, and searches titles and categories in both languages regardless of the selected language. It distinguishes no results from a catalog load failure. |
+| Can a customer in Latin America use the whole site without changing languages repeatedly? | All 37 interactive pages have a Spanish dictionary. The browser remembers English or Latin American Spanish on the same origin, including when a guide is opened directly. The landing page points customers to the regional availability, data-residency, and pricing checks they should make before deployment. |
+| Can someone read on a narrow phone or navigate without a mouse? | Reflow fixes address cards, diagrams, tables, and headlines. The SQL Server 2016 FAQ is keyboard-operable, decision choices move focus to the next step, and the Ignite role filters show focus. The Fabric governance guide has one back button instead of two. |
+| Is this being presented as official or internal-only guidance? | Removed the former team branding and internal-only language from the site and publishing automation. Guides retain the educational disclaimer and first-party sources. The separately hosted legacy site was not changed. |
+
+## Claims checked against first-party sources
+
+| Challenge | Review and disposition |
+|---|---|
+| SQL Server 2016: could the ESU guidance imply a universal price or standard support? | [Microsoft's ESU FAQ](https://learn.microsoft.com/en-us/sql/sql-server/end-of-support/extended-security-updates-frequently-asked-questions) confirms the July 14, 2026 end-of-support date and critical-only post-support security coverage. The guide now qualifies Arc billing and avoids presenting a migration recommendation as universally superior. |
+| Azure Communication Services: does the title hide the retirement decision? | [The ACS transition guide](https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide) distinguishes retiring standalone services, staged restrictions that began October 23, 2026, and the September 30, 2028 deadline. The library and social title now surface retirement and transition. Customers still need to check their exact features and migration path. |
+| API Management: could customers confuse outbound integration with private gateway access? | Checked the [API Management networking options](https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts). The v2 guide distinguishes outbound virtual network integration, gateway injection, and portal access; the distinction remains important when comparing tiers. |
+| Foundry billing: does spillover guarantee uninterrupted service? | [Microsoft's spillover guidance](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/spillover-traffic-management?view=foundry) describes a supported Standard fallback and explicitly documents failed spillover attempts. The guide now calls out failure and capacity planning instead of promising uninterrupted service. |
+| Ignite: are announcement statuses conflated, and do the references work? | The [Ignite Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/) distinguishes Azure HorizonDB GA from HorizonDB in Fabric preview. Two inaccessible Fabric references were replaced with the [Ignite Azure announcement summary](https://azure.microsoft.com/en-us/blog/microsoft-ignite-2026-whats-new-in-azure-the-platform-purpose-built-for-ai/) and [Fabric apps documentation](https://learn.microsoft.com/en-us/fabric/apps/overview). |
+
+## Evidence and limits
+
+- The final link run resolved **290 of 290** unique outbound URLs; an earlier run returned temporary GitHub 503s that resolved on retry. Successful HTTP responses are not proof that every linked claim is accurate.
+- The repository's accessibility and terminology scans reported **no findings**; one deliberately preserved historical term is exempted. All **36** stamped pages were within the repository's 28-day freshness window. The audit found the expected metadata and shared navigation on all **34** catalog entries.
+- Chromium rendered **37 pages in both languages** at 320 and 1440 CSS pixels (148 page/locale/width combinations). The final checks found no horizontal page overflow, missing in-page anchors, same-site asset errors, or SVG labels extending beyond their own SVG viewport. The browser journeys covered searches with and without results, guide navigation, both preferences after restarting Chromium, deep links, a keyboard-driven decision tree, and fallback when storage or translations are unavailable.
+- Spanish is machine-assisted. Catalog titles, primary headings, and selected technical passages received editorial review; not every string or claim received bilingual subject-matter sign-off. Code samples and exact command literals remain in English. A missing translation falls back to English; the documented English source and official product documentation govern technical decisions.
+- Engagement was assessed by how readily a visitor could find a guide, understand the decision it supports, and take a next step. This was not a customer usability study or an analytics measurement. The catalog scan and first-party spot checks do not certify every product claim or imply accessibility conformance. Browser checks used the local site in Chromium, not other browser engines or the live deployment.

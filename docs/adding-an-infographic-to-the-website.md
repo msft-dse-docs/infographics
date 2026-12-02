@@ -1,6 +1,6 @@
 # Adding an Infographic to the Website
 
-Once you have a finished HTML infographic, follow these steps to publish it on the SME&C Infographic Hub. Everything is done through the GitHub website — no command-line tools required.
+Once you have a finished HTML infographic, follow these steps to publish it on the Infographic Library. Everything is done through the GitHub website — no command-line tools required.
 
 ## 1. Fork the Repository
 

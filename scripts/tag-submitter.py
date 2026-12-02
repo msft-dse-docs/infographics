@@ -4,7 +4,7 @@ Stamp the original submitter on one or more HTML infographics.
 
 Each page gets an idempotent metadata block that records the GitHub login
 of the original contributor who added the page. The marker is injected just
-before `</head>` and the existing `smec:submitter` meta value is updated in
+before `</head>` and the existing `infographics:submitter` meta value is updated in
 place on subsequent runs.
 
 Stdlib only.
@@ -23,8 +23,8 @@ from urllib.parse import quote
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_INDEX = os.path.join(REPO_ROOT, "index.html")
 
-MARKER = "<!-- smec-submitter v1 -->"
-META_NAME = "smec:submitter"
+MARKER = "<!-- infographics-submitter v1 -->"
+META_NAME = "infographics:submitter"
 
 HEAD_CLOSE_RE = re.compile(r"(?P<indent>[ \t]*)</head>", re.IGNORECASE)
 META_REFRESH_RE = re.compile(

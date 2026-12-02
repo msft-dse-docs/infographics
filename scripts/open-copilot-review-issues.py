@@ -158,9 +158,9 @@ def _render(rel: str,
     )
     parts.append(
         "- Preserve all idempotency markers verbatim: "
-        "`data-website-id=...`, `data-smec-back-button=\"v3\"`, "
-        "`<!-- smec-meta v1 -->`, `<!-- smec-favicon v1 -->`, "
-        "`<!-- smec-tmpl:<id> -->`."
+        "`data-website-id=...`, `data-infographics-back-button=\"v3\"`, "
+        "`<!-- infographics-meta v1 -->`, `<!-- infographics-favicon v1 -->`, "
+        "`<!-- infographics-tmpl:<id> -->`."
     )
     parts.append(
         "- Treat the 'Deprecated terminology' and 'Broken external links' "

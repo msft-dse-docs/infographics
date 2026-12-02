@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
 Ensures each HTML infographic has a favicon <link> tag pointing at the
-shared site favicon at /favicon.svg.
+shared site favicon.
 
 Pattern mirrors the other ensure-* scripts:
-  - idempotent via marker comment (<!-- smec-favicon v1 -->)
+  - idempotent via marker comment (<!-- infographics-favicon v1 -->)
   - skips redirect stubs (<meta http-equiv="refresh">)
   - skips the root index.html library landing page
   - supports --check
 
-The favicon link uses an absolute path (/favicon.svg) so it resolves
-from the site root regardless of the infographic's folder depth.
+The favicon link is relative to each page so it works on a project site,
+at the domain root, or in a local preview.
 
 Usage:
     python3 scripts/ensure-favicon.py
@@ -27,8 +27,7 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_INDEX = os.path.join(REPO_ROOT, "index.html")
 
-MARKER = "<!-- smec-favicon v1 -->"
-FAVICON_LINK = '<link rel="icon" type="image/svg+xml" href="/favicon.svg">'
+MARKER = "<!-- infographics-favicon v1 -->"
 
 HEAD_CLOSE_RE = re.compile(r"^(?P<indent>[ \t]*)</head>", re.MULTILINE)
 META_REFRESH_RE = re.compile(
@@ -69,7 +68,9 @@ def ensure_favicon(filepath: str, check_only: bool = False) -> str:
 
     nl = "\r\n" if "\r\n" in content else "\n"
     indent = match.group("indent")
-    insertion = f"{indent}{MARKER}{nl}{indent}{FAVICON_LINK}{nl}"
+    href = os.path.relpath(os.path.join(REPO_ROOT, "favicon.svg"), os.path.dirname(filepath)).replace(os.sep, "/")
+    link = f'<link rel="icon" type="image/svg+xml" href="{href}">'
+    insertion = f"{indent}{MARKER}{nl}{indent}{link}{nl}"
     new_content = content[: match.start()] + insertion + content[match.start():]
 
     with open(filepath, "w", encoding="utf-8", newline="") as fh:

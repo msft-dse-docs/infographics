@@ -47,8 +47,8 @@ LINK_RE = re.compile(
 )
 SKIP_DIRS = {".git", "node_modules", ".github", "reports"}
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; SMEC-Infographics-LinkCheck/1.0; "
-    "+https://sme-c-infographics.github.io/)"
+    "Mozilla/5.0 (compatible; Infographics-LinkCheck/1.0; "
+    "+https://msft-dse-docs.github.io/infographics/)"
 )
 DEFAULT_TIMEOUT_S = 12
 DEFAULT_WORKERS = 16

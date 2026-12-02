@@ -9,6 +9,7 @@ import html
 import json
 import os
 import re
+from pathlib import Path
 
 # Category folder name → display name mapping (order preserved in output)
 CATEGORIES = {
@@ -21,6 +22,18 @@ CATEGORIES = {
     "defender-for-cloud": "Defender for Cloud",
     "infrastructure": "Infrastructure",
     "others": "Others"
+}
+
+CATEGORIES_ES = {
+    "azure-databases": "Bases de datos de Azure",
+    "fabric": "Fabric",
+    "foundry": "IA y Foundry",
+    "github-copilot": "GitHub Copilot",
+    "avd": "Azure Virtual Desktop (AVD)",
+    "app-platform-services": "Servicios de aplicaciones",
+    "defender-for-cloud": "Defender for Cloud",
+    "infrastructure": "Infraestructura",
+    "others": "Otros temas",
 }
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -58,9 +71,16 @@ def main():
                     continue
                 filepath = os.path.join(category_path, fname)
                 title = extract_title(filepath, os.path.splitext(fname)[0])
-                entries.append({"file": fname, "title": title})
+                entry = {"file": fname, "title": title}
+                locale = Path(REPO_ROOT, "assets", "es", folder, fname).with_suffix(".json")
+                if locale.is_file():
+                    translations = json.loads(locale.read_text(encoding="utf-8"))
+                    if title in translations:
+                        entry["titleEs"] = translations[title]
+                entries.append(entry)
         manifest[folder] = {
             "displayName": display_name,
+            "displayNameEs": CATEGORIES_ES[folder],
             "items": entries,
         }
 

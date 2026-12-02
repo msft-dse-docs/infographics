@@ -5,7 +5,7 @@ Ensures each HTML infographic has basic SEO / social metadata in its
 title is used to derive a default description and og:title.
 
 Pattern mirrors ensure-tracking.py / ensure-back-button.py:
-  - idempotent via a marker comment (<!-- smec-meta v1 -->)
+  - idempotent via a marker comment (<!-- infographics-meta v1 -->)
   - skips redirect stubs (<meta http-equiv="refresh">)
   - skips the root index.html library landing page
   - supports --check (exit 1 if any page is missing the marker; no writes)
@@ -26,12 +26,13 @@ import html
 import os
 import re
 import sys
+from urllib.parse import quote
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT_INDEX = os.path.join(REPO_ROOT, "index.html")
 
-MARKER = "<!-- smec-meta v1 -->"
-SITE_BASE_URL = "https://sme-c-infographics.github.io"
+MARKER = "<!-- infographics-meta v1 -->"
+SITE_BASE_URL = "https://msft-dse-docs.github.io/infographics"
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 HEAD_CLOSE_RE = re.compile(r"^(?P<indent>[ \t]*)</head>", re.MULTILINE)
@@ -82,12 +83,12 @@ def derive_description(title: str) -> str:
     # fallback. Human editors can always add a bespoke <meta name=description>
     # above the marker — the script will then leave it alone.
     return (
-        f"{title} — an interactive infographic from the SME&C Infographic Hub."
+        f"{title} — an interactive infographic from the Infographic Library."
     )
 
 
 def canonical_url(rel_path: str) -> str:
-    return f"{SITE_BASE_URL}/{rel_path.replace(os.sep, '/')}"
+    return f"{SITE_BASE_URL}/{quote(rel_path.replace(os.sep, '/'))}"
 
 
 def build_block(
