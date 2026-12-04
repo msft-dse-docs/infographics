@@ -140,6 +140,12 @@ with Playwright and its Chromium browser available. The suite serves repository
 files at a local test origin under the GitHub Pages project path. Contributors
 do not need Node or Playwright to upload a guide.
 
+The GitHub platform guide has focused adversarial checks:
+`node --test scripts/test-github-guide-browser.cjs`. They cover main-menu navigation, translation
+restoration and failures, mobile reflow, anchors, duplicate prose, opt-in
+shortcuts, and print output. Set `PLAYWRIGHT_CHANNEL=msedge` to use an installed
+Edge browser instead of Playwright's downloaded Chromium.
+
 ### What's human-only (by design)
 
 - Writing meaningful alt text for any future images.

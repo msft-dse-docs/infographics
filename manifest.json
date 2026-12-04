@@ -117,6 +117,11 @@
     "displayNameEs": "GitHub Copilot",
     "items": [
       {
+        "file": "GitHub_AI_Developer_Platform_Guide.html",
+        "title": "GitHub for the AI-Powered Software Development Lifecycle",
+        "titleEs": "GitHub para el ciclo de vida del desarrollo de software impulsado por IA"
+      },
+      {
         "file": "agent-commit-identity.html",
         "title": "Who authored this PR? Agent identity on GitHub",
         "titleEs": "¿Quién creó este PR? Identidad de los agentes en GitHub"
